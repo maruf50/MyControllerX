@@ -1,0 +1,53 @@
+<Application x:Class="MyControllerX.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="Dark" ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <!-- One colour rule everywhere: blue is what your hand does, orange is what the game receives. -->
+        <SolidColorBrush x:Key="Bg" Color="#17191E"/>
+        <SolidColorBrush x:Key="Panel" Color="#1F2229"/>
+        <SolidColorBrush x:Key="PanelHi" Color="#2A2E37"/>
+        <SolidColorBrush x:Key="Line" Color="#353A45"/>
+        <SolidColorBrush x:Key="Text" Color="#ECEEF2"/>
+        <SolidColorBrush x:Key="Muted" Color="#A0A7B5"/>
+        <SolidColorBrush x:Key="Raw" Color="#6FA8E8"/>
+        <SolidColorBrush x:Key="Out" Color="#FF9147"/>
+        <SolidColorBrush x:Key="Warn" Color="#F2C265"/>
+
+        <Style x:Key="H" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <!-- Selectable tile used for target choices and segmented switches. -->
+        <Style x:Key="Tile" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="B" Background="{StaticResource PanelHi}" BorderBrush="Transparent" BorderThickness="1.5" CornerRadius="5" Padding="11,5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Line}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Text}"/></Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="B" Property="Background" Value="{StaticResource Out}"/>
+                                <Setter Property="Foreground" Value="#1B1206"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>
